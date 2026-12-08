@@ -14,7 +14,7 @@ def _sequence(tmp_path: Path):
 
 def test_txt_and_json_go_to_different_fields(tmp_path):
     sequence = _sequence(tmp_path)
-    (tmp_path / "plate" / "plate.txt").write_text("line one\r\nline two\r\n", encoding="utf-8")
+    (tmp_path / "plate" / "plate.txt").write_bytes(b"line one\r\nline two\r\n")
     (tmp_path / "plate" / "plate.json").write_bytes(b'\xef\xbb\xbf{"shot": "plate"}\n')
     sidecar = find_sidecar(sequence)
     assert sidecar.comments == "line one\nline two"

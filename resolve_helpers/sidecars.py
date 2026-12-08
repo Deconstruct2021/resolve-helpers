@@ -76,23 +76,26 @@ def _candidate_names(sequence: ImageSequence, extension: str) -> list[str]:
 
 
 def _match_file(directory: Path, names: list[str]) -> Path | None:
+    """Match a sidecar by the name the directory actually lists.
+
+    ``Path.is_file`` on Windows and macOS treats ``plate.txt`` and
+    ``Plate.TXT`` as the same path, so the lookup uses ``iterdir`` and keeps
+    the on-disk spelling.
+    """
+
     if not names:
         return None
-    direct = {name: directory / name for name in names}
+    entries = [path for path in directory.iterdir() if path.is_file()]
+    by_name = {path.name: path for path in entries}
     for name in names:
-        path = direct[name]
-        if path.is_file():
+        path = by_name.get(name)
+        if path is not None:
             return path
-    wanted = {name.lower() for name in names}
-    found: dict[str, Path] = {}
-    for path in sorted(directory.iterdir(), key=lambda item: item.name):
-        if not path.is_file():
-            continue
-        key = path.name.lower()
-        if key in wanted and key not in found:
-            found[key] = path
+    by_lower: dict[str, Path] = {}
+    for path in sorted(entries, key=lambda item: item.name):
+        by_lower.setdefault(path.name.lower(), path)
     for name in names:
-        path = found.get(name.lower())
+        path = by_lower.get(name.lower())
         if path is not None:
             return path
     return None

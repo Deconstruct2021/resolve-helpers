@@ -161,7 +161,7 @@ Sidecar lookup, in the sequence's directory:
 2. If that file is missing, the prefix with the separator left on, such as `plate_.txt`.
 3. If the prefix is empty (`0001.exr`), `{folder name}.txt` and `{folder name}.json`.
 
-An exact name wins. Otherwise one case-insensitive match is used. The file must be UTF-8, at most 65536 bytes. That limit is this tool's, not a documented Resolve limit. Newlines are stored as `\n`, and one trailing newline is removed. An empty file is ignored. `.json` is not parsed. A bad sidecar is reported, and the clip is still imported when the import itself succeeds.
+An exact name wins. Otherwise one case-insensitive match is used. The comparison uses the names from the directory listing, so the reported file name is the spelling stored on disk. On a case-insensitive volume, asking whether `plate.txt` exists would also succeed for a file stored as `Plate.TXT`. The file must be UTF-8, at most 65536 bytes. That limit is this tool's, not a documented Resolve limit. Newlines are stored as `\n`, and one trailing newline is removed. An empty file is ignored. `.json` is not parsed. A bad sidecar is reported, and the clip is still imported when the import itself succeeds.
 
 ## markers-to-csv
 
