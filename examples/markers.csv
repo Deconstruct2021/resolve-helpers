@@ -1,0 +1,4 @@
+timecode,frame,colour,name,note,duration
+01:00:00:00,0,Blue,Start,Opening frame,1
+01:00:02:00,48,Green,Mid,"Line one, still one field",24
+01:00:10:00,240,Red,Later,End of the sample,1
